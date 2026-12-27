@@ -37,19 +37,12 @@ int main()
         return 1;
     }
     string brands[] = {"Toyota", "BMW", "Audi", "Lada", "Kia", "Ford", "Skoda"};
-    string bodies[] = {"sedan", "hatchback", "SUV", "wagon", "coupe"};
+    string bodies[] = {"седан", "хетчбэк", "SUV", "универсал", "купе"};
     vector<Car> cars(n);
     for (auto& c : cars)
         c = {brands[rand() % 7], bodies[rand() % 5], 300000 + rand() % 4700000, rand() % 400000, 1995 + rand() % 32};
 
-    auto fits = [&](const Car& c) 
-    
-    
-    
-
-
-
-    {
+    auto fits = [&](const Car& c) {
         return c.price >= p1 && c.price <= p2 && c.mileage <= maxMileage && c.year >= minYear;
     };
 
@@ -86,7 +79,10 @@ int main()
     cout << "Время с потоками (" << threadsCount << "): " << t2 << " мс" << endl;
     cout << "Найдено без потоков: " << r1.size() << endl;
     cout << "Найдено с потоками: " << r2.size() << endl;
-
+    
+	cin.ignore();
+	cin.get();
+    
     cout << endl << "Найденные автомобили:" << endl;
     for (const auto& c : r2)
         cout << c.brand << ", " << c.price << " руб., " << c.mileage << " км, " << c.body << ", " << c.year << " г." << endl;
