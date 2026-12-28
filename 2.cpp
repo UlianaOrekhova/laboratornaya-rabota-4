@@ -58,8 +58,8 @@ int main()
 
     for (int t = 0; t < threadsCount; t++) {
         size_t from = (size_t)n * t / threadsCount;
-        size_t to = (size_t)n * (t + 1) / threadsCount;
-
+        size_t to = (size_t)n * (t + 1) / threadsCount; //при нечнтном кол-ве потоков последний просто берет на один больше
+														//для 10 машин и 3 потоков будет 1 и 2 потоки по 3 машины а 3 - 4 (from=6 to=10)
         threads.emplace_back([&, t, from, to]() {
             for (size_t i = from; i < to; i++)
                 if (fits(cars[i])) partial[t].push_back(cars[i]);
